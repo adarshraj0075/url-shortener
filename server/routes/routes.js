@@ -1,10 +1,10 @@
 const express=require("express");
-const {createShortUrl,redirectUrl,getMyUrls}=require("../controller/urlController");
+const {createShortUrl,redirectUrl,getMyUrls,updateLongUrl}=require("../controller/urlController");
 const {rateLimiter}=require("../middleware/rateLimiter");
 const {asyncHandler}=require("../utils/asycnHandler");
 const { validate } = require("../middleware/validate");
 const { registerSchema,loginSchema } = require("../validator/auth.validator");
-
+const { updateUrlBodySchema,updateUrlParamsSchem } = require("../validator/url.validator")
 const { register,login,logout,logoutAll, } = require("../controller/authController");
 
 const { authMiddleware } = require("../middleware/authMiddleware")
@@ -27,5 +27,6 @@ router.post("/login",
 
 router.post("/logout",asyncHandler(logout))
 router.post("/logoutAll",asyncHandler(authMiddleware),asyncHandler(logoutAll))
+router.patch("/updateLongUrl/:shortId",validate(updateUrlBodySchema),validate(updateUrlParamsSchem,"params"),asyncHandler(authMiddleware),asyncHandler(updateLongUrl))
 
 module.exports={router};

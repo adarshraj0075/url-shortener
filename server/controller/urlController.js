@@ -16,8 +16,14 @@ async function getMyUrls(req,res){
     return res.status(200).json(apiResponse.success(myUrls))
 }
 
+async function updateLongUrl(req,res) {
+    const data=await urlService.updateLongUrl(req.body,req.params,req.user.id);
+    return res.status(200).json(apiResponse.success(data,"new long url updated"))
+}
+
 module.exports = {
     createShortUrl,
     redirectUrl,
-    getMyUrls
+    getMyUrls,
+    updateLongUrl
 };

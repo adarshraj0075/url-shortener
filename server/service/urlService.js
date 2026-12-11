@@ -89,3 +89,17 @@ exports.getMyUrls=async(userId)=>{
     const myUrls=await Url.find({userId});
     return myUrls
 }
+
+exports.updateLongUrl=async({newLongUrl},{shortId},userId)=>{
+    const data=await Url.findOneAndUpdate(
+        {shortId,userId},
+        {$set:{longUrl:newLongUrl}},
+        {new:true}
+    );
+
+    if(!data) throw new NotFoundError("url not found");
+
+    await client.del(shortId)
+
+    return data;
+}
