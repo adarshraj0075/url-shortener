@@ -27,6 +27,13 @@ router.post("/login",
 
 router.post("/logout",asyncHandler(logout))
 router.post("/logoutAll",asyncHandler(authMiddleware),asyncHandler(logoutAll))
-router.patch("/updateLongUrl/:shortId",validate(updateUrlBodySchema),validate(updateUrlParamsSchem,"params"),asyncHandler(authMiddleware),asyncHandler(updateLongUrl))
+
+router.patch(
+    "/updateLongUrl/:shortId",
+    validate(updateUrlBodySchema),
+    validate(updateUrlParamsSchem,"params"),
+    asyncHandler(authMiddleware),
+    asyncHandler(updateLongUrl)
+)
 
 module.exports={router};
